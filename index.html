@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fozydata — конвертация DDL-схем между PostgreSQL, MySQL, Oracle, SQL Server, SQLite и CockroachDB.">
+    <title>Fozydata — Конвертация схем БД</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo-block">
+                <a href="#" class="logo" id="logo-header" title="На главную">Fozydata</a>
+                <span class="logo-dot" aria-hidden="true"></span>
+            </div>
+            <nav class="nav-links">
+                <a href="/pages/dashboard.html" data-nav="dashboard" style="display:none">История</a>
+                <a href="/pages/admin.html" data-nav="admin" style="display:none">Админка</a>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="btn-login" type="button">Войти</button>
+                    <button class="btn btn-primary" id="btn-register" type="button">Регистрация</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="modal-overlay modal-doc" id="modal-contact">
+        <div class="modal-wrapper" style="max-width:640px;width:100%;margin:auto;">
+            <button class="modal-close" id="close-contact" type="button" aria-label="Закрыть">&times;</button>
+            <div class="modal">
+                <div class="modal-header"><h3>Связаться с нами</h3></div>
+                <div class="modal-body"><p>Загрузка...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay modal-doc" id="modal-privacy">
+        <div class="modal-wrapper" style="max-width:640px;width:100%;margin:auto;">
+            <button class="modal-close" id="close-privacy" type="button" aria-label="Закрыть">&times;</button>
+            <div class="modal">
+                <div class="modal-header"><h3>Политика конфиденциальности</h3></div>
+                <div class="modal-body"><p>Загрузка...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay modal-doc" id="modal-terms">
+        <div class="modal-wrapper" style="max-width:640px;width:100%;margin:auto;">
+            <button class="modal-close" id="close-terms" type="button" aria-label="Закрыть">&times;</button>
+            <div class="modal">
+                <div class="modal-header"><h3>Правила пользования</h3></div>
+                <div class="modal-body"><p>Загрузка...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero">
+            <h1 id="hero-title">Загрузка...</h1>
+            <p class="subtitle" id="hero-subtitle"></p>
+            <div class="hero-actions" id="hero-actions"></div>
+        </section>
+
+        <section id="howto"><div id="section-howto"><p>Загрузка...</p></div></section>
+        <section id="implemented"><div id="section-implemented"><p>Загрузка...</p></div></section>
+        <section id="dbms"><div id="section-dbms"><p>Загрузка...</p></div></section>
+        <section id="ai"><div id="section-ai"><p>Загрузка...</p></div></section>
+        <section id="architecture"><div id="section-architecture"><p>Загрузка...</p></div></section>
+        <section id="about"><div id="section-about"><p>Загрузка...</p></div></section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo" id="logo-footer" title="На главную">Fozydata</a>
+                    <p>Загрузка...</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Сервис</h4>
+                    <ul>
+                        <li><a href="/pages/converter.html">Конвертер</a></li>
+                        <li><a href="/pages/docs.html">Документация</a></li>
+                        <li><a href="#" id="link-contact">Связаться с нами</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Дополнительно</h4>
+                    <ul>
+                        <li><a href="/pages/pricing.html">Тарифы (демо)</a></li>
+                        <li><a href="#" id="link-privacy">Конфиденциальность</a></li>
+                        <li><a href="#" id="link-terms">Правила</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© Fozydata</span>
+                <span>
+                    <a href="/pages/docs.html">Документация</a> ·
+                    <a href="#" id="link-privacy-2">Конфиденциальность</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="ai-chat-fab" id="ai-chat-fab" aria-label="ИИ-помощник">
+        <span class="ai-fab-icon" aria-hidden="true">AI</span>
+    </button>
+    <div class="ai-chat-panel" id="ai-chat-panel">
+        <div class="ai-chat-header">
+            ИИ-помощник
+            <button type="button" class="close-ai" id="close-ai-chat" aria-label="Закрыть">&times;</button>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages">
+            <div class="ai-msg bot">
+                <div class="bot-label">ИИ-помощник</div>
+                Загрузка...
+            </div>
+        </div>
+        <div class="ai-chat-input-wrap">
+            <input type="text" class="ai-chat-input" id="ai-chat-input" placeholder="Вопрос по типам или DDL..." autocomplete="off">
+            <button type="button" class="ai-chat-send" id="ai-chat-send">Отправить</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      if (window.mermaid) window.mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+    </script>
+    <script src="js/api-config.js"></script>
+    <script src="data/app-data.js"></script>
+    <script src="js/auth-client.js"></script>
+    <script src="js/data-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

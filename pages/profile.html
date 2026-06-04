@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fozydata — Профиль</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header>
+      <div class="header-inner">
+        <div class="logo-block">
+          <a href="/" class="logo" title="На главную">Fozydata</a>
+          <span class="logo-dot" aria-hidden="true"></span>
+        </div>
+        <nav class="nav-links">
+          <a href="/pages/converter.html" data-nav-page="converter">Конвертер</a>
+          <a href="/pages/dashboard.html" data-nav="dashboard" data-nav-page="dashboard" style="display:none">История</a>
+          <a href="/pages/docs.html" data-nav-page="docs">Документация</a>
+          <a href="/pages/profile.html" data-nav="profile" data-nav-page="profile" aria-current="page" style="display:none">Профиль</a>
+          <a href="/">Главная</a>
+          <a href="/pages/admin.html" data-nav="admin" style="display:none">Админка</a>
+          <div class="auth-buttons">
+            <button class="btn btn-outline" id="btn-login">Войти</button>
+            <button class="btn btn-primary" id="btn-register">Регистрация</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" style="padding-bottom: 1rem;">
+        <h1>Профиль</h1>
+        <p class="subtitle">Управление аккаунтом и доступами.</p>
+      </section>
+
+      <section>
+        <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));">
+          <div class="card">
+            <h3>Данные аккаунта</h3>
+            <div id="profile-me" style="margin-top: 0.75rem; color: var(--text-muted);">Загрузка…</div>
+            <form id="form-profile" style="margin-top:1rem;">
+              <div class="form-group">
+                <label for="prof-name">Имя</label>
+                <input id="prof-name" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Сохранить</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Смена пароля</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem;">Забыли пароль? <a href="/pages/forgot-password.html">Восстановление</a></p>
+            <form id="form-password" style="margin-top:0.75rem;">
+              <div class="form-group">
+                <label for="pwd-current">Текущий пароль</label>
+                <input id="pwd-current" type="password" required />
+              </div>
+              <div class="form-group">
+                <label for="pwd-new">Новый пароль</label>
+                <input id="pwd-new" type="password" minlength="6" required />
+              </div>
+              <button class="btn btn-outline" type="submit">Обновить пароль</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Премиум‑доступы</h3>
+            <p style="color: var(--text-muted); margin-top:0.25rem;">Открываются после статуса заявки <strong>approved</strong>.</p>
+            <div id="profile-entitlements" style="margin-top: 0.75rem;">Загрузка…</div>
+            <div style="margin-top: 1rem;">
+              <a class="btn btn-primary" href="/pages/pricing.html">Открыть тарифы</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Удаление аккаунта</h3>
+            <p style="color: var(--text-muted); margin-top:0.25rem;">
+              Это действие необратимо. Будут удалены ваши данные и история.
+            </p>
+            <form id="form-delete" style="margin-top:0.75rem;">
+              <div class="form-group">
+                <label for="del-pass">Пароль</label>
+                <input id="del-pass" type="password" required />
+              </div>
+              <button class="btn btn-outline" type="submit">Удалить аккаунт</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/api-config.js"></script>
+    <script src="/js/auth-client.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/profile.js"></script>
+  </body>
+</html>
+

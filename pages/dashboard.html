@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fozydata — История</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="page-app">
+    <div class="noise" aria-hidden="true"></div>
+    <header>
+      <div class="header-inner">
+        <div class="logo-block"><a href="/" class="logo">Fozydata</a><span class="logo-dot" aria-hidden="true"></span></div>
+        <nav class="nav-links">
+          <a href="/pages/converter.html" data-nav-page="converter">Конвертер</a>
+          <a href="/pages/dashboard.html" data-nav="dashboard" data-nav-page="dashboard" aria-current="page">История</a>
+          <a href="/pages/docs.html" data-nav-page="docs">Документация</a>
+          <a href="/pages/profile.html" data-nav="profile" data-nav-page="profile" style="display:none">Профиль</a>
+          <a href="/">Главная</a>
+          <a href="/pages/admin.html" data-nav="admin" style="display:none">Админка</a>
+          <div class="auth-buttons">
+            <button class="btn btn-outline" id="btn-login" type="button">Войти</button>
+            <button class="btn btn-primary" id="btn-register" type="button">Регистрация</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="modal-overlay" id="modal-login"><div class="modal-wrapper"><button class="modal-close" id="close-login" type="button" aria-label="Закрыть">&times;</button><div class="modal"><h3>Вход</h3><form id="form-login"><div class="form-group"><label for="login-email">Email</label><input type="email" id="login-email" required /></div><div class="form-group"><label for="login-password">Пароль</label><input type="password" id="login-password" required /></div><button type="submit" class="btn btn-primary">Войти</button></form><p class="modal-footer"><a href="#" id="switch-to-register">Регистрация</a></p></div></div></div>
+    <div class="modal-overlay" id="modal-register"><div class="modal-wrapper"><button class="modal-close" id="close-register" type="button" aria-label="Закрыть">&times;</button><div class="modal"><h3>Регистрация</h3><form id="form-register"><div class="form-group"><label for="reg-name">Имя</label><input type="text" id="reg-name" required /></div><div class="form-group"><label for="reg-email">Email</label><input type="email" id="reg-email" required /></div><div class="form-group"><label for="reg-password">Пароль</label><input type="password" id="reg-password" required minlength="6" /></div><button type="submit" class="btn btn-primary">Зарегистрироваться</button></form><p class="modal-footer"><a href="#" id="switch-to-login">Войти</a></p></div></div></div>
+
+    <main>
+      <section class="hero hero-compact">
+        <h1>История</h1>
+        <p class="subtitle">Сохранённые конвертации и демо-заявки на услуги.</p>
+      </section>
+
+      <div class="dash-tabs" role="tablist">
+        <button type="button" class="dash-tab active" data-dash-tab="conversions" role="tab">Конвертации</button>
+        <button type="button" class="dash-tab" data-dash-tab="orders" role="tab">Услуги (демо)</button>
+      </div>
+
+      <section class="dash-panel active" data-dash-panel="conversions" id="dash-conversions-panel">
+        <div id="dash-conversions">Загрузка…</div>
+      </section>
+      <section class="dash-panel" data-dash-panel="orders" id="dash-orders-panel" hidden>
+        <div id="dash-orders">Загрузка…</div>
+      </section>
+    </main>
+
+    <script src="/js/api-config.js"></script>
+    <script src="/data/app-data.js"></script>
+    <script src="/js/auth-client.js"></script>
+    <script src="/js/data-loader.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>

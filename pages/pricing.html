@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fozydata — Тарифы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header>
+      <div class="header-inner">
+        <div class="logo-block">
+          <a href="/" class="logo" id="logo-header" title="На главную">Fozydata</a>
+          <span class="logo-dot" aria-hidden="true"></span>
+        </div>
+        <nav class="nav-links">
+          <a href="/pages/converter.html" data-nav-page="converter">Конвертер</a>
+          <a href="/pages/dashboard.html" data-nav="dashboard" data-nav-page="dashboard" style="display:none">История</a>
+          <a href="/pages/docs.html" data-nav-page="docs">Документация</a>
+          <a href="/pages/profile.html" data-nav="profile" data-nav-page="profile" style="display:none">Профиль</a>
+          <a href="/">Главная</a>
+          <a href="/pages/admin.html" data-nav="admin" style="display:none">Админка</a>
+          <div class="auth-buttons">
+            <button class="btn btn-outline" id="btn-login">Войти</button>
+            <button class="btn btn-primary" id="btn-register">Регистрация</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Auth modals -->
+    <div class="modal-overlay" id="modal-login">
+      <div class="modal-wrapper">
+        <button class="modal-close" id="close-login" aria-label="Закрыть">&times;</button>
+        <div class="modal">
+          <h3>Вход в Fozydata</h3>
+          <form id="form-login">
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" name="email" required placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Пароль</label>
+              <input type="password" id="login-password" name="password" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn btn-primary">Войти</button>
+          </form>
+          <p class="modal-footer">Нет аккаунта? <a id="switch-to-register">Зарегистрироваться</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-register">
+      <div class="modal-wrapper">
+        <button class="modal-close" id="close-register" aria-label="Закрыть">&times;</button>
+        <div class="modal">
+          <h3>Регистрация в Fozydata</h3>
+          <form id="form-register">
+            <div class="form-group">
+              <label for="reg-name">Имя</label>
+              <input type="text" id="reg-name" name="name" required placeholder="Как к вам обращаться" />
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <input type="email" id="reg-email" name="email" required placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Пароль</label>
+              <input type="password" id="reg-password" name="password" required minlength="6" placeholder="Не менее 6 символов" />
+            </div>
+            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+          </form>
+          <p class="modal-footer">Уже есть аккаунт? <a id="switch-to-login">Войти</a></p>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero hero-compact">
+        <h1>Тарифы (демо)</h1>
+        <p class="subtitle">
+          Вне основного пути: заявка → демо-оплата → проверка в админке.
+          Основной инструмент — <a href="/pages/converter.html">конвертер</a>.
+        </p>
+      </section>
+
+      <section>
+        <div class="cards" id="services-list">
+          <div class="card"><h3>Загрузка…</h3><p>Получаем список услуг.</p></div>
+        </div>
+      </section>
+
+      <section style="margin-top: 2rem;">
+        <div class="card">
+          <h3>Мои заявки</h3>
+          <p style="color: var(--text-muted); margin-top: 0.25rem;">
+            Здесь видны статусы: pending → payment_submitted → paid → approved / rejected.
+          </p>
+          <div id="my-orders" style="margin-top: 1rem;">Загрузка…</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/api-config.js"></script>
+    <script src="/js/auth-client.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/pricing.js"></script>
+  </body>
+</html>
+
